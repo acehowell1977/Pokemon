@@ -1,0 +1,235 @@
+-- Public card desk. Rows are unowned: contact is a Telegram handle the seller
+-- chooses to publish. No names, emails, or bulk deletes.
+create table if not exists listings (
+  id            text primary key,
+  title         text not null,
+  set_name      text not null,
+  card_number   text not null default '',
+  rarity        text not null,
+  element       text not null,
+  condition     text not null,
+  price_cents   integer not null check (price_cents > 0 and price_cents <= 2500000),
+  telegram      text not null,
+  note          text not null default '',
+  status        text not null default 'live' check (status in ('live', 'sold', 'pulled')),
+  is_sample     boolean not null default false,
+  edit_token    text not null,
+  created_at    timestamptz not null default now()
+);
+
+create index if not exists listings_status_created_idx
+  on listings (status, created_at desc);
+
+insert into listings (
+  id, title, set_name, card_number, rarity, element, condition,
+  price_cents, telegram, note, status, is_sample, edit_token, created_at
+) values
+  (
+    'seed-charizard-obsidian',
+    'Charizard ex',
+    'Obsidian Flames',
+    '223/197',
+    'Special Art',
+    'Fire',
+    'Near Mint',
+    18900,
+    'sample',
+    'Corners clean. Light print line on the holo, visible in a sleeve.',
+    'live', true, 'seed', now() - interval '2 hours'
+  ),
+  (
+    'seed-umbreon-vmax',
+    'Umbreon VMAX',
+    'Evolving Skies',
+    '215/203',
+    'Special Art',
+    'Darkness',
+    'Near Mint',
+    42000,
+    'sample',
+    'Moonbreon alt. Centered. Fresh sleeve, no whitening.',
+    'live', true, 'seed', now() - interval '5 hours'
+  ),
+  (
+    'seed-pikachu-151',
+    'Pikachu',
+    'Scarlet & Violet 151',
+    '173/165',
+    'Illustration Rare',
+    'Electric',
+    'Lightly Played',
+    6400,
+    'sample',
+    'Tiny nick on the back top edge. Front is clean.',
+    'live', true, 'seed', now() - interval '8 hours'
+  ),
+  (
+    'seed-mew-ex',
+    'Mew ex',
+    'Scarlet & Violet 151',
+    '151/165',
+    'Special Art',
+    'Psychic',
+    'Near Mint',
+    7800,
+    'sample',
+    'Pack fresh. Will ship in a top loader.',
+    'live', true, 'seed', now() - interval '20 hours'
+  ),
+  (
+    'seed-giratina-v',
+    'Giratina V',
+    'Lost Origin',
+    '186/196',
+    'Special Art',
+    'Dragon',
+    'Moderately Played',
+    15500,
+    'sample',
+    'A few light surface scratches on the holo. Still displays well.',
+    'live', true, 'seed', now() - interval '26 hours'
+  ),
+  (
+    'seed-blastoise-151',
+    'Blastoise',
+    'Scarlet & Violet 151',
+    '009/165',
+    'Illustration Rare',
+    'Water',
+    'Near Mint',
+    4200,
+    'sample',
+    'Centering slightly left. No edge whitening.',
+    'live', true, 'seed', now() - interval '30 hours'
+  ),
+  (
+    'seed-gardevoir',
+    'Gardevoir ex',
+    'Paldean Fates',
+    '245/091',
+    'Special Art',
+    'Psychic',
+    'Near Mint',
+    3600,
+    'sample',
+    'Shiny vault pull. Sleeved since open.',
+    'live', true, 'seed', now() - interval '36 hours'
+  ),
+  (
+    'seed-iono',
+    'Iono',
+    'Paldean Fates',
+    '237/091',
+    'Full Art',
+    'Trainer',
+    'Lightly Played',
+    2200,
+    'sample',
+    'Back has a soft print spot. Front is sharp.',
+    'live', true, 'seed', now() - interval '40 hours'
+  ),
+  (
+    'seed-rayquaza',
+    'Rayquaza VMAX',
+    'Evolving Skies',
+    '218/203',
+    'Special Art',
+    'Dragon',
+    'Heavily Played',
+    9800,
+    'sample',
+    'Played binder copy. Edge wear on all four corners.',
+    'live', true, 'seed', now() - interval '2 days'
+  ),
+  (
+    'seed-lugia',
+    'Lugia V',
+    'Silver Tempest',
+    '186/195',
+    'Special Art',
+    'Colorless',
+    'Near Mint',
+    12400,
+    'sample',
+    'Alt art. Looks pack fresh under a light.',
+    'live', true, 'seed', now() - interval '2 days 4 hours'
+  ),
+  (
+    'seed-squirtle',
+    'Squirtle',
+    'Scarlet & Violet 151',
+    '170/165',
+    'Illustration Rare',
+    'Water',
+    'Mint',
+    2800,
+    'sample',
+    'Perfect corners. Straight from a sealed pack.',
+    'live', true, 'seed', now() - interval '3 days'
+  ),
+  (
+    'seed-miraidon',
+    'Miraidon ex',
+    'Scarlet & Violet',
+    '244/198',
+    'Special Art',
+    'Electric',
+    'Lightly Played',
+    1900,
+    'sample',
+    'One soft corner. Holo is bright.',
+    'live', true, 'seed', now() - interval '3 days 6 hours'
+  ),
+  (
+    'seed-base-zard',
+    'Charizard',
+    'Base Set',
+    '4/102',
+    'Holo Rare',
+    'Fire',
+    'Damaged',
+    48000,
+    'sample',
+    'Unlimited. Crease across the bottom third. For a player, not a grader.',
+    'live', true, 'seed', now() - interval '4 days'
+  ),
+  (
+    'seed-snivy',
+    'Snivy',
+    'Black & White',
+    '2/114',
+    'Common',
+    'Grass',
+    'Near Mint',
+    150,
+    'sample',
+    'Bulk rare-hunter copy. Clean enough to play.',
+    'live', true, 'seed', now() - interval '4 days 2 hours'
+  ),
+  (
+    'seed-research',
+    'Professor''s Research',
+    'Crown Zenith',
+    'GG06/GG70',
+    'Full Art',
+    'Trainer',
+    'Near Mint',
+    800,
+    'sample',
+    'Galarian gallery. No whitening.',
+    'live', true, 'seed', now() - interval '5 days'
+  ),
+  (
+    'seed-gengar-sold',
+    'Gengar VMAX',
+    'Fusion Strike',
+    '271/264',
+    'Special Art',
+    'Psychic',
+    'Near Mint',
+    5500,
+    'sample',
+    'Went home yesterday. Left up so the stall shows what sold.',
+    'sold', true, 'seed', now() - interval '6 days'
+  )
+on conflict (id) do nothing;
